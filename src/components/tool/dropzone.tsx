@@ -57,20 +57,22 @@ export function Dropzone({
           const files = Array.from(e.dataTransfer.files);
           if (files.length) onFiles(multiple ? files : files.slice(0, 1));
         }}
+        data-spotlight
         className={cn(
-          "relative flex min-h-72 flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-12 text-center transition-colors",
-          over ? "border-brand bg-brand-soft" : "border-border-strong bg-surface",
+          "fx-beam fx-spotlight relative flex min-h-72 flex-col items-center justify-center rounded-3xl border-2 border-dashed px-6 py-12 text-center transition-[border-color,background-color,transform] duration-300",
+          over ? "scale-[1.015] border-brand bg-brand-soft" : "fx-glass border-border-strong",
           disabled && "opacity-60",
         )}
       >
-        <span className="mb-5 inline-flex size-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+        <span className={cn("fx-float relative mb-5 inline-flex size-16 items-center justify-center rounded-2xl bg-brand-soft text-brand", over && "[animation-duration:1s]")}>
           <FileUp className="size-8" aria-hidden />
         </span>
         <button
           type="button"
           disabled={disabled || loading}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex h-14 items-center gap-2 rounded-2xl bg-brand px-8 text-base font-semibold text-on-brand shadow-md transition-colors hover:bg-brand-hover disabled:opacity-60"
+          data-magnetic="0.15"
+          className="fx-sheen fx-ripple fx-btn-primary relative inline-flex h-14 items-center gap-2 rounded-full px-8 text-base font-semibold disabled:opacity-60"
         >
           {loading ? (
             <span className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
@@ -79,7 +81,7 @@ export function Dropzone({
           )}
           {loading ? "Lendo arquivo…" : title ?? (multiple ? "Selecionar arquivos" : "Selecionar arquivo")}
         </button>
-        <p className="mt-4 text-sm text-muted">
+        <p className="relative mt-4 text-sm text-muted">
           ou arraste e solte {multiple ? "os arquivos" : "o arquivo"} aqui
         </p>
         <p className="mt-1 text-xs text-subtle">

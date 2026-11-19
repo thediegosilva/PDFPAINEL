@@ -194,3 +194,379 @@ input[type="radio"] {
 .animate-indeterminate {
   animation: fp-indeterminate 1.2s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   Efeitos reativos (mesma linguagem do portfólio, nas cores do FIN-Painel)
+   ========================================================================== */
+:root {
+  --cx: 50vw;
+  --cy: 20vh;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --aurora-opacity: 0.32;
+  --glow: rgb(12 122 100 / 0.07);
+  --sheen: rgb(255 255 255 / 0.35);
+  --spot: rgb(12 122 100 / 0.08);
+}
+[data-theme="dark"] {
+  --aurora-opacity: 0.38;
+  --glow: rgb(47 184 149 / 0.08);
+  --sheen: rgb(255 255 255 / 0.22);
+  --spot: rgb(255 255 255 / 0.06);
+}
+
+/* Fundo ambiente */
+.fx-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: var(--aurora-opacity);
+  will-change: transform;
+}
+.fx-aurora-1 {
+  width: 55vmax; height: 55vmax; left: -18vmax; top: -24vmax;
+  background: radial-gradient(circle, var(--brand), transparent 65%);
+  animation: fx-drift-1 24s ease-in-out infinite alternate;
+}
+.fx-aurora-2 {
+  width: 45vmax; height: 45vmax; right: -16vmax; top: 12vmax;
+  background: radial-gradient(circle, var(--cat-organizar), transparent 65%);
+  animation: fx-drift-2 28s ease-in-out infinite alternate;
+}
+.fx-aurora-3 {
+  width: 40vmax; height: 40vmax; left: 15vmax; bottom: -26vmax;
+  background: radial-gradient(circle, var(--cat-editar), transparent 65%);
+  animation: fx-drift-3 32s ease-in-out infinite alternate;
+}
+.fx-cursor-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--cx) var(--cy), var(--glow), transparent 60%);
+}
+@keyframes fx-drift-1 { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.1); } }
+@keyframes fx-drift-2 { to { transform: translate3d(-10vmax, 12vmax, 0) scale(0.92); } }
+@keyframes fx-drift-3 { to { transform: translate3d(8vmax, -10vmax, 0) scale(1.08); } }
+
+/* Seções com fundo sólido deixam a aurora aparecer levemente */
+body { background: var(--bg); isolation: isolate; }
+
+/* Reveal ao rolar: 100% CSS (scroll-driven animations), sem mexer no DOM
+   — evita conflito de hidratação do React. Navegadores sem suporte mostram
+   o conteúdo normalmente. */
+@keyframes fx-reveal {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@supports (animation-timeline: view()) {
+  html[data-fx] [data-reveal] {
+    animation: fx-reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+/* Entrada ao carregar (topo da página), com atraso escalonado via --d */
+html[data-fx] .fx-in {
+  animation: fx-reveal 0.9s var(--ease-out-expo) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Spotlight que segue o cursor */
+.fx-spotlight { position: relative; }
+.fx-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.fx-spotlight:hover::after { opacity: 1; }
+
+/* Borda em gradiente girando (conic) */
+@property --fx-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.fx-border { position: relative; }
+.fx-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: conic-gradient(from var(--fx-angle), transparent 0 70%, var(--cat, var(--brand)), var(--cat-editar), transparent 95%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: fx-spin 5s linear infinite;
+}
+.fx-border:hover::before,
+.fx-border.fx-border-on::before { opacity: 1; }
+@keyframes fx-spin { to { --fx-angle: 360deg; } }
+
+[data-tilt] { transition: transform 0.5s var(--ease-out-expo); transform-style: preserve-3d; }
+[data-magnetic] { transition: transform 0.45s var(--ease-out-expo), background-color 0.15s, box-shadow 0.15s; }
+
+/* Brilho deslizante nos botões */
+.fx-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.fx-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, var(--sheen), transparent 70%);
+  transition: transform 0.7s var(--ease-out-expo);
+}
+.fx-sheen:hover::after { transform: translateX(120%); }
+
+/* Ripple ao tocar */
+.fx-ripple { position: relative; overflow: hidden; }
+.fx-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.25;
+  animation: fx-ripple 0.65s ease-out forwards;
+}
+@keyframes fx-ripple { to { transform: scale(4); opacity: 0; } }
+
+/* Título letra a letra / palavra a palavra */
+.fx-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) rotate(4deg);
+  animation: fx-rise 0.9s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+@keyframes fx-rise { to { opacity: 1; transform: none; } }
+
+.fx-gradient-text {
+  background: linear-gradient(110deg, var(--brand), var(--cat-organizar) 45%, var(--cat-editar) 70%, var(--brand));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-rise 0.9s var(--ease-out-expo) forwards, fx-shimmer 6s linear 1.2s infinite;
+}
+@keyframes fx-shimmer { to { background-position: -200% center; } }
+
+/* Dropzone: feixe de luz + ícone flutuando */
+.fx-beam { position: relative; overflow: hidden; }
+.fx-beam::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: -60%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--brand-soft), transparent);
+  animation: fx-beam 3.6s ease-in-out infinite;
+}
+@keyframes fx-beam { 0%, 20% { left: -60%; } 70%, 100% { left: 120%; } }
+.fx-float { animation: fx-float 4s ease-in-out infinite; }
+@keyframes fx-float { 50% { transform: translateY(-6px); } }
+
+/* Selo pulsante */
+.fx-pulse { box-shadow: 0 0 0 0 var(--brand-ring); animation: fx-pulse 2s infinite; }
+@keyframes fx-pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Ícone de sucesso "pop" */
+.fx-pop { animation: fx-pop 0.7s var(--ease-out-expo) both; }
+@keyframes fx-pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-fx] [data-reveal], html[data-fx] .fx-in { animation: none !important; }
+  .fx-word, .fx-gradient-text { opacity: 1; transform: none; }
+  .fx-ambient canvas { display: none; }
+}
+
+/* ==========================================================================
+   Camada "cinematográfica" (vidro, degradês, grid, marquee) — v2
+   ========================================================================== */
+:root {
+  --grad-brand: linear-gradient(110deg, #0c7a64 0%, #0e9f8a 30%, #2860d8 65%, #7340d6 100%);
+  --glass-bg: color-mix(in srgb, var(--surface) 62%, transparent);
+  --glass-border: color-mix(in srgb, var(--border-strong) 70%, transparent);
+  --grid-line: rgb(12 122 100 / 0.10);
+  --noise-opacity: 0.035;
+  --halo: rgb(12 122 100 / 0.45);
+  --halo-2: rgb(40 96 216 / 0.35);
+}
+[data-theme="dark"] {
+  --grad-brand: linear-gradient(110deg, #2fb895 0%, #22d3ee 32%, #6e9cf5 62%, #a98af2 100%);
+  --glass-bg: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018));
+  --glass-border: rgb(255 255 255 / 0.09);
+  --grid-line: rgb(47 184 149 / 0.13);
+  --noise-opacity: 0.05;
+  --halo: rgb(47 184 149 / 0.55);
+  --halo-2: rgb(110 156 245 / 0.45);
+}
+
+.fx-grid-floor {
+  position: absolute;
+  inset: auto -50% -10% -50%;
+  height: 70vh;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent, #000 40%, transparent 95%);
+  animation: fx-grid-flow 6s linear infinite;
+  opacity: 0.6;
+}
+@keyframes fx-grid-flow { to { background-position: 0 64px; } }
+
+.fx-noise {
+  position: absolute;
+  inset: 0;
+  opacity: var(--noise-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Vidro */
+.fx-glass {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.07), 0 24px 60px -30px rgb(0 0 0 / 0.55);
+}
+.fx-section-glass {
+  background: color-mix(in srgb, var(--surface) 45%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Botão primário: degradê animado + halo */
+.fx-btn-primary {
+  background: var(--grad-brand) !important;
+  background-size: 200% auto !important;
+  color: #fff !important;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14) inset,
+    0 10px 40px -10px var(--halo),
+    0 4px 20px -6px var(--halo-2) !important;
+  animation: fx-shimmer 6s linear infinite;
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo) !important;
+}
+.fx-btn-primary:hover {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.22) inset,
+    0 16px 50px -10px var(--halo),
+    0 6px 30px -6px var(--halo-2) !important;
+}
+
+/* Tipografia */
+.fx-text-gradient {
+  background: var(--grad-brand);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-shimmer 8s linear infinite;
+}
+.fx-mega {
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+.fx-h2 {
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.fx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+.fx-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--grad-brand);
+  box-shadow: 0 0 12px var(--halo);
+}
+
+/* Marquee infinito */
+.fx-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.fx-marquee-track { animation: fx-marquee 45s linear infinite; }
+.fx-marquee-track.fx-reverse { animation-direction: reverse; animation-duration: 55s; }
+.fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
+@keyframes fx-marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+/* Barra de progresso de rolagem */
+.fx-scroll-progress {
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll, 0));
+  background: var(--grad-brand);
+  box-shadow: 0 0 12px var(--halo);
+}
+
+/* Orbe pulsante atrás do mosaico do hero */
+.fx-orb {
+  position: absolute;
+  inset: 10%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--halo), transparent 65%);
+  filter: blur(40px);
+  animation: fx-breath 6s ease-in-out infinite;
+}
+@keyframes fx-breath { 50% { transform: scale(1.12); opacity: 0.7; } }
+
+.fx-ring {
+  position: absolute;
+  inset: -8%;
+  border-radius: 9999px;
+  border: 1px dashed var(--glass-border);
+  animation: fx-rotate 60s linear infinite;
+}
+@keyframes fx-rotate { to { transform: rotate(360deg); } }
+
+/* Número gigante com degradê (passos) */
+.fx-num {
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee-track, .fx-grid-floor, .fx-ring, .fx-orb { animation: none !important; }
+}

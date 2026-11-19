@@ -2,8 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
-
-type Theme = "light" | "dark";
+import { DEFAULT_THEME, type Theme } from "@/lib/theme";
 
 function subscribe(cb: () => void) {
   const obs = new MutationObserver(cb);
@@ -35,9 +34,3 @@ export function ThemeToggle() {
     </button>
   );
 }
-
-/** Script inline executado antes da pintura para evitar "flash" de tema. */
-/** Tema padrão do site: escuro. O claro só é usado se a pessoa escolher pelo botão. */
-export const DEFAULT_THEME: Theme = "dark";
-
-export const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('fp-theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();`;

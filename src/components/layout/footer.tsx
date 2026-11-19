@@ -6,7 +6,7 @@ import { SocialLinks } from "./social-links";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-surface">
+    <footer className="fx-section-glass mt-auto border-t border-[var(--glass-border)]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_3fr]">
           <div className="max-w-xs">

@@ -88,7 +88,8 @@ export function Header() {
   const close = () => setMenu("none");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[color-mix(in_srgb,var(--bg)_62%,transparent)] backdrop-blur-xl backdrop-saturate-150">
+      <div aria-hidden className="fx-scroll-progress absolute inset-x-0 bottom-0 h-px" />
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Logo />
         <nav aria-label="Principal" className="ml-6 hidden items-center gap-1 md:flex">

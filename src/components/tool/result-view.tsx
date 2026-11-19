@@ -2,10 +2,11 @@
 
 import { ArrowLeft, CircleCheck, Download, FileArchive, Files, Heart, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ToolIcon } from "@/components/ui/tool-icon";
+import { celebrate } from "@/lib/client/effects";
 import { downloadBlob, zipFiles, type OutputFile } from "@/lib/client/download";
 import { formatBytes } from "@/lib/format";
 import { TOOLS, type ToolDefinition } from "@/lib/tools";
@@ -33,6 +34,12 @@ export function ResultView({
   const [zipError, setZipError] = useState<string | null>(null);
   const total = useMemo(() => files.reduce((s, f) => s + f.blob.size, 0), [files]);
   const single = files.length === 1;
+
+  // Comemora uma vez quando o resultado aparece
+  useEffect(() => {
+    void celebrate();
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.([30, 40, 30]);
+  }, []);
 
   const related = TOOLS.filter((t) => t.slug !== tool.slug && t.accept === "pdf").slice(0, 4);
 
@@ -62,8 +69,8 @@ export function ResultView({
 
   return (
     <div className="mx-auto max-w-2xl animate-fade-in">
-      <div className="rounded-3xl border border-border bg-surface p-6 text-center shadow-md sm:p-10">
-        <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-success-soft text-success">
+      <div data-spotlight className="fx-glass fx-spotlight fx-border fx-border-on rounded-3xl border p-6 text-center shadow-md sm:p-10">
+        <span className="fx-pop mx-auto inline-flex size-14 items-center justify-center rounded-full bg-success-soft text-success">
           <CircleCheck className="size-7" aria-hidden />
         </span>
         <h2 className="mt-4 text-2xl font-semibold tracking-tight">{title}</h2>

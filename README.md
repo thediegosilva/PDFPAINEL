@@ -8,7 +8,9 @@
 
 Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de até **950 MB**.
 
-### 🌐 [pdfparajpg.netlify.app](https://pdfparajpg.netlify.app)
+### 🌐 Acesse o site: [pdfparajpg.netlify.app](https://pdfparajpg.netlify.app)
+
+[![Abrir o FIN-Painel](https://img.shields.io/badge/Abrir_o_site-pdfparajpg.netlify.app-0c7a64?style=for-the-badge&logo=netlify&logoColor=white)](https://pdfparajpg.netlify.app)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -21,7 +23,7 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 
 <br/>
 
-<img src="docs/screenshots/home-escuro.png" alt="Página inicial do FIN-Painel (tema escuro, padrão)" width="100%" />
+<a href="https://pdfparajpg.netlify.app"><img src="docs/screenshots/home-escuro.png" alt="Página inicial do FIN-Painel (tema escuro, padrão)" width="100%" /></a>
 
 </div>
 
@@ -99,10 +101,31 @@ O código é aberto para que qualquer igreja, ONG, escola ou pessoa possa usar, 
     <td align="center"><img src="docs/screenshots/celular.png" alt="Versão para celular" width="55%" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Download em <code>.zip</code> ou arquivos separados</sub></td>
+    <td align="center"><sub>Resultado com confete 🎉 e download em <code>.zip</code> ou separados</sub></td>
     <td align="center"><sub>Totalmente responsivo no celular</sub></td>
   </tr>
 </table>
+
+> 👉 Veja ao vivo em **[pdfparajpg.netlify.app](https://pdfparajpg.netlify.app)** — as animações ficam bem melhores
+> em movimento.
+
+---
+
+## ✨ Visual e interações
+
+A interface segue a mesma linguagem visual do meu [portfólio](https://thediegosilva.github.io), adaptada às cores
+do FIN-Painel e funcionando nos temas **escuro** e **claro**:
+
+- **Fundo ambiente:** aurora animada, grade em perspectiva, granulado e partículas conectadas em `<canvas>`
+  (desligadas em telas de toque e pausadas com a aba oculta), além de um brilho que segue o cursor.
+- **Vidro (glassmorphism):** cards, seções, cabeçalho e área de upload translúcidos com desfoque.
+- **Micro-interações:** brilho que segue o cursor (*spotlight*), inclinação 3D (*tilt*), botões magnéticos, onda
+  ao tocar (*ripple*), borda em gradiente girando e botões em degradê animado com halo.
+- **Movimento:** título que surge palavra por palavra, contadores animados, faixa infinita com as ferramentas,
+  barra de progresso de rolagem, entrada dos elementos ao rolar (100% CSS, com `animation-timeline: view()`)
+  e confete ao concluir uma ferramenta.
+- **Leve e acessível:** efeitos em Vanilla JS com `requestAnimationFrame` e delegação de eventos (sem re-render do
+  React); tudo respeita `prefers-reduced-motion` e o conteúdo aparece normalmente sem JavaScript.
 
 ---
 

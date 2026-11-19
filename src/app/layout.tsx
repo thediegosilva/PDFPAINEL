@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono } from "next/font/google";
+import { Ambient } from "@/components/layout/ambient";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { THEME_SCRIPT } from "@/components/layout/theme-toggle";
+import { FX_SCRIPT, THEME_SCRIPT } from "@/lib/theme";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + FX_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
         <a
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Pular para o conteúdo
         </a>
+        <Ambient />
         <Header />
         <main id="conteudo" className="flex flex-1 flex-col">
           {children}

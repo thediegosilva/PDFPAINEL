@@ -9,10 +9,14 @@ export function ToolCard({ tool, unavailable }: { tool: ToolDefinition; unavaila
     <Link
       href={`/${tool.slug}`}
       data-cat={tool.category}
-      className="group relative flex h-full flex-col rounded-2xl border border-border bg-surface p-5 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--cat)] hover:shadow-md"
+      data-spotlight
+      data-tilt
+      className="fx-glass fx-spotlight fx-border group relative flex h-full flex-col rounded-2xl border p-5 shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-[var(--cat)] hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
-        <ToolIcon icon={tool.icon} category={tool.category} />
+        <span className="transition-transform duration-500 [transition-timing-function:var(--ease-out-expo)] group-hover:-rotate-6 group-hover:scale-110">
+          <ToolIcon icon={tool.icon} category={tool.category} />
+        </span>
         {unavailable ? (
           <Badge tone="warning" title="Este servidor não possui o software necessário para esta ferramenta.">
             Indisponível

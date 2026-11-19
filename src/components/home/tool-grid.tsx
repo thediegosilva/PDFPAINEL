@@ -1,7 +1,7 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { useHealth } from "@/hooks/use-health";
 import { cn } from "@/lib/cn";
 import { CATEGORIES, popularFirst, searchTools, type CategoryId } from "@/lib/tools";
@@ -26,10 +26,10 @@ export function ToolGrid() {
               aria-selected={cat === c.id}
               onClick={() => setCat(c.id)}
               className={cn(
-                "h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors",
+                "fx-ripple h-9 shrink-0 rounded-full px-4 text-sm font-medium transition-colors",
                 cat === c.id
-                  ? "bg-text text-bg"
-                  : "border border-border bg-surface text-muted hover:border-border-strong hover:text-text",
+                  ? "fx-btn-primary text-white"
+                  : "fx-glass border text-muted hover:border-border-strong hover:text-text",
               )}
             >
               {c.name}
@@ -44,7 +44,7 @@ export function ToolGrid() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar ferramenta…"
             aria-label="Buscar ferramenta"
-            className="h-10 w-full rounded-full border border-border-strong bg-surface pl-9 pr-9 text-sm shadow-sm placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-3 focus:ring-[var(--brand-ring)] [&::-webkit-search-cancel-button]:hidden"
+            className="fx-glass h-10 w-full rounded-full border pl-9 pr-9 text-sm shadow-sm placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-3 focus:ring-[var(--brand-ring)] [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -75,8 +75,8 @@ export function ToolGrid() {
         </div>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-live="polite">
-          {tools.map((t) => (
-            <li key={t.slug}>
+          {tools.map((t, i) => (
+            <li key={`${cat}-${t.slug}`} className="fx-in" style={{ "--d": `${Math.min(i, 8) * 55}ms` } as CSSProperties}>
               <ToolCard tool={t} unavailable={!!(caps && t.capability && !caps[t.capability])} />
             </li>
           ))}

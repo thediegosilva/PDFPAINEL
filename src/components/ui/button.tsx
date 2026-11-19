@@ -6,12 +6,12 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "outline";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+  "fx-ripple inline-flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,box-shadow,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-on-brand shadow-sm hover:bg-brand-hover",
+  primary: "fx-sheen fx-btn-primary text-white",
   secondary: "bg-surface-2 text-text hover:bg-surface-3",
-  outline: "border border-border-strong bg-surface text-text hover:bg-surface-2",
+  outline: "fx-glass border border-border-strong text-text hover:border-[var(--brand)] hover:shadow-[0_10px_40px_-12px_var(--halo)]",
   ghost: "text-muted hover:bg-surface-2 hover:text-text",
   danger: "bg-danger text-white hover:opacity-90",
 };
