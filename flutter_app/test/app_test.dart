@@ -126,4 +126,19 @@ void main() {
     }
     tester.view.reset();
   });
+
+  testWidgets('editar metadados alterna entre PDF e fotos', (tester) async {
+    tester.view.physicalSize = const Size(400, 860);
+    tester.view.devicePixelRatio = 1;
+    await tester.pumpWidget(PdfPainelApp(settings: await _settings()));
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/editar-metadados');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Selecionar'), findsWidgets);
+    await tester.tap(find.text('Fotos e imagens'));
+    await tester.pumpAndSettle();
+    expect(find.text('Selecionar fotos'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    tester.view.reset();
+  });
 }

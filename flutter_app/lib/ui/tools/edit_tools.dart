@@ -10,6 +10,7 @@ import '../../pdf/pdf_ops.dart';
 import '../../services/file_io.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'collection_tools.dart' show ImageMetadataTool;
 import '../widgets/page_thumb.dart';
 import '../widgets/runner.dart';
 import '../widgets/single_pdf_tool.dart';
@@ -41,9 +42,9 @@ class PageNumbersTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SinglePdfTool(
-        tool: tool,
-        editor: (input, runner) => _NumbersEditor(tool: tool, input: input, runner: runner),
-      );
+    tool: tool,
+    editor: (input, runner) => _NumbersEditor(tool: tool, input: input, runner: runner),
+  );
 }
 
 const _positionLabels = {
@@ -104,24 +105,32 @@ class _NumbersEditorState extends State<_NumbersEditor> {
                       width: 240,
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
-                      child: Stack(children: [
-                        PageThumb(doc: doc, pageNumber: 1),
-                        Positioned.fill(
-                          child: Align(
-                            alignment: Alignment(col - 1.0, top ? -0.92 : 0.92),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                              decoration: BoxDecoration(color: c.brand, borderRadius: BorderRadius.circular(4)),
-                              child: Text(example, style: TextStyle(color: c.onBrand, fontSize: 10, fontWeight: FontWeight.w600)),
+                      child: Stack(
+                        children: [
+                          PageThumb(doc: doc, pageNumber: 1),
+                          Positioned.fill(
+                            child: Align(
+                              alignment: Alignment(col - 1.0, top ? -0.92 : 0.92),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(color: c.brand, borderRadius: BorderRadius.circular(4)),
+                                child: Text(
+                                  example,
+                                  style: TextStyle(color: c.onBrand, fontSize: 10, fontWeight: FontWeight.w600),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ]),
+                        ],
+                      ),
                     ),
                     const SizedBox(width: 16),
                     Container(
                       padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(border: Border.all(color: c.border), borderRadius: BorderRadius.circular(12)),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: c.border),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       child: SizedBox(
                         width: 112,
                         height: 200,
@@ -148,7 +157,10 @@ class _NumbersEditorState extends State<_NumbersEditor> {
                                             decoration: BoxDecoration(
                                               color: p == _position ? c.brand : null,
                                               borderRadius: BorderRadius.circular(6),
-                                              border: Border.all(color: p == _position ? c.brand : c.borderStrong, width: 2),
+                                              border: Border.all(
+                                                color: p == _position ? c.brand : c.borderStrong,
+                                                width: 2,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -169,55 +181,64 @@ class _NumbersEditorState extends State<_NumbersEditor> {
           ),
         ),
         options: [
-          OptionGroup(title: 'Formato', children: [
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              const FieldLabel('Texto'),
-              DropdownButtonFormField<NumberFormat>(
-                initialValue: _format,
-                onChanged: (v) => setState(() => _format = v ?? _format),
-                items: const [
-                  DropdownMenuItem(value: NumberFormat.n, child: Text('1, 2, 3…')),
-                  DropdownMenuItem(value: NumberFormat.nTotal, child: Text('1 / N')),
-                  DropdownMenuItem(value: NumberFormat.paginaNDeTotal, child: Text('Página 1 de N')),
-                  DropdownMenuItem(value: NumberFormat.pagN, child: Text('Pág. 1')),
+          OptionGroup(
+            title: 'Formato',
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const FieldLabel('Texto'),
+                  DropdownButtonFormField<NumberFormat>(
+                    initialValue: _format,
+                    onChanged: (v) => setState(() => _format = v ?? _format),
+                    items: const [
+                      DropdownMenuItem(value: NumberFormat.n, child: Text('1, 2, 3…')),
+                      DropdownMenuItem(value: NumberFormat.nTotal, child: Text('1 / N')),
+                      DropdownMenuItem(value: NumberFormat.paginaNDeTotal, child: Text('Página 1 de N')),
+                      DropdownMenuItem(value: NumberFormat.pagN, child: Text('Pág. 1')),
+                    ],
+                  ),
                 ],
               ),
-            ]),
-            NumberField(label: 'Começar em', value: _startAt, onChanged: (v) => setState(() => _startAt = v)),
-            ColorField(label: 'Cor', value: _color, onChanged: (v) => setState(() => _color = v)),
-            SliderField(
-              label: 'Tamanho da fonte',
-              value: _fontSize,
-              min: 6,
-              max: 36,
-              onChanged: (v) => setState(() => _fontSize = v),
-              format: (v) => '${v.round()} pt',
-            ),
-            SliderField(
-              label: 'Distância da borda',
-              value: _margin,
-              min: 6,
-              max: 72,
-              onChanged: (v) => setState(() => _margin = v),
-              format: (v) => '${v.round()} pt',
-            ),
-          ]),
-          OptionGroup(title: 'Páginas', children: [
-            Segmented<bool>(
-              label: 'Numerar',
-              value: _scope.all,
-              onChanged: (v) => setState(() => _scope.all = v),
-              options: const [SegmentOption(true, 'Todas'), SegmentOption(false, 'Intervalo')],
-            ),
-            if (!_scope.all)
-              TextFieldBox(
-                label: 'Páginas a numerar',
-                controller: _scope.ctrl,
-                hint: 'Ex.: 2-10 (pula a capa)',
-                error: rangeError,
-                onChanged: (_) => setState(() {}),
+              NumberField(label: 'Começar em', value: _startAt, onChanged: (v) => setState(() => _startAt = v)),
+              ColorField(label: 'Cor', value: _color, onChanged: (v) => setState(() => _color = v)),
+              SliderField(
+                label: 'Tamanho da fonte',
+                value: _fontSize,
+                min: 6,
+                max: 36,
+                onChanged: (v) => setState(() => _fontSize = v),
+                format: (v) => '${v.round()} pt',
               ),
-          ]),
+              SliderField(
+                label: 'Distância da borda',
+                value: _margin,
+                min: 6,
+                max: 72,
+                onChanged: (v) => setState(() => _margin = v),
+                format: (v) => '${v.round()} pt',
+              ),
+            ],
+          ),
+          OptionGroup(
+            title: 'Páginas',
+            children: [
+              Segmented<bool>(
+                label: 'Numerar',
+                value: _scope.all,
+                onChanged: (v) => setState(() => _scope.all = v),
+                options: const [SegmentOption(true, 'Todas'), SegmentOption(false, 'Intervalo')],
+              ),
+              if (!_scope.all)
+                TextFieldBox(
+                  label: 'Páginas a numerar',
+                  controller: _scope.ctrl,
+                  hint: 'Ex.: 2-10 (pula a capa)',
+                  error: rangeError,
+                  onChanged: (_) => setState(() {}),
+                ),
+            ],
+          ),
         ],
         onAction: () => widget.runner.run((ctx) async {
           final out = await addPageNumbers(
@@ -232,8 +253,9 @@ class _NumbersEditorState extends State<_NumbersEditor> {
               pages: pages,
             ),
           );
-          return RunResult([OutputFile('${baseName(widget.input.name)}_numerado.pdf', out)],
-              summary: '${plural(count, 'página numerada', 'páginas numeradas')}.');
+          return RunResult([
+            OutputFile('${baseName(widget.input.name)}_numerado.pdf', out),
+          ], summary: '${plural(count, 'página numerada', 'páginas numeradas')}.');
         }),
       ),
     );
@@ -250,9 +272,9 @@ class WatermarkTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SinglePdfTool(
-        tool: tool,
-        editor: (input, runner) => _WatermarkEditor(tool: tool, input: input, runner: runner),
-      );
+    tool: tool,
+    editor: (input, runner) => _WatermarkEditor(tool: tool, input: input, runner: runner),
+  );
 }
 
 class _WatermarkEditor extends StatefulWidget {
@@ -291,8 +313,8 @@ class _WatermarkEditorState extends State<_WatermarkEditor> {
     final textError = text.trim().isEmpty
         ? "Digite o texto da marca d'água."
         : !isStandardFontText(text)
-            ? 'O texto contém caracteres não suportados (por exemplo, emojis).'
-            : null;
+        ? 'O texto contém caracteres não suportados (por exemplo, emojis).'
+        : null;
     return PdfDocHolder(
       bytes: widget.input.bytes,
       builder: (context, doc) => Workspace(
@@ -310,68 +332,106 @@ class _WatermarkEditorState extends State<_WatermarkEditor> {
                   width: 320,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(color: c.surface2, borderRadius: BorderRadius.circular(12)),
-                  child: Stack(children: [
-                    PageThumb(doc: doc, pageNumber: 1),
-                    Positioned.fill(
-                      child: ClipRect(
-                        child: Center(
-                          child: Transform.rotate(
-                            angle: -_angle * math.pi / 180,
-                            child: Opacity(
-                              opacity: _opacity / 100,
-                              child: Text(
-                                text,
-                                maxLines: 1,
-                                softWrap: false,
-                                style: TextStyle(
-                                  color: hexToColor(_color),
-                                  fontWeight: _bold ? FontWeight.w700 : FontWeight.w400,
-                                  fontSize: math.max(8, _fontSize * 0.42),
+                  child: Stack(
+                    children: [
+                      PageThumb(doc: doc, pageNumber: 1),
+                      Positioned.fill(
+                        child: ClipRect(
+                          child: Center(
+                            child: Transform.rotate(
+                              angle: -_angle * math.pi / 180,
+                              child: Opacity(
+                                opacity: _opacity / 100,
+                                child: Text(
+                                  text,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: TextStyle(
+                                    color: hexToColor(_color),
+                                    fontWeight: _bold ? FontWeight.w700 : FontWeight.w400,
+                                    fontSize: math.max(8, _fontSize * 0.42),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ]),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
         options: [
-          OptionGroup(title: 'Texto', children: [
-            TextFieldBox(
-              label: "Texto da marca d'água",
-              controller: _text,
-              maxLength: 120,
-              hint: '${text.length}/120',
-              error: text.trim().isEmpty ? null : textError,
-              onChanged: (_) => setState(() {}),
-            ),
-            ColorField(label: 'Cor', value: _color, onChanged: (v) => setState(() => _color = v)),
-            CheckRow(label: 'Negrito', value: _bold, onChanged: (v) => setState(() => _bold = v)),
-            SliderField(label: 'Tamanho', value: _fontSize, min: 10, max: 160, onChanged: (v) => setState(() => _fontSize = v), format: (v) => '${v.round()} pt'),
-            SliderField(label: 'Opacidade', value: _opacity, min: 5, max: 100, onChanged: (v) => setState(() => _opacity = v), format: (v) => '${v.round()}%'),
-            SliderField(label: 'Ângulo', value: _angle, min: -90, max: 90, onChanged: (v) => setState(() => _angle = v), format: (v) => '${v.round()}°'),
-          ]),
-          OptionGroup(title: 'Disposição', children: [
-            Segmented<WatermarkLayout>(
-              label: 'Layout',
-              value: _layout,
-              onChanged: (v) => setState(() => _layout = v),
-              options: const [SegmentOption(WatermarkLayout.center, 'Centralizada'), SegmentOption(WatermarkLayout.mosaic, 'Mosaico')],
-            ),
-            Segmented<bool>(
-              label: 'Páginas',
-              value: _scope.all,
-              onChanged: (v) => setState(() => _scope.all = v),
-              options: const [SegmentOption(true, 'Todas'), SegmentOption(false, 'Intervalo')],
-            ),
-            if (!_scope.all)
-              TextFieldBox(label: 'Páginas', controller: _scope.ctrl, hint: 'Ex.: 1-3, 5', error: rangeError, onChanged: (_) => setState(() {})),
-          ]),
+          OptionGroup(
+            title: 'Texto',
+            children: [
+              TextFieldBox(
+                label: "Texto da marca d'água",
+                controller: _text,
+                maxLength: 120,
+                hint: '${text.length}/120',
+                error: text.trim().isEmpty ? null : textError,
+                onChanged: (_) => setState(() {}),
+              ),
+              ColorField(label: 'Cor', value: _color, onChanged: (v) => setState(() => _color = v)),
+              CheckRow(label: 'Negrito', value: _bold, onChanged: (v) => setState(() => _bold = v)),
+              SliderField(
+                label: 'Tamanho',
+                value: _fontSize,
+                min: 10,
+                max: 160,
+                onChanged: (v) => setState(() => _fontSize = v),
+                format: (v) => '${v.round()} pt',
+              ),
+              SliderField(
+                label: 'Opacidade',
+                value: _opacity,
+                min: 5,
+                max: 100,
+                onChanged: (v) => setState(() => _opacity = v),
+                format: (v) => '${v.round()}%',
+              ),
+              SliderField(
+                label: 'Ângulo',
+                value: _angle,
+                min: -90,
+                max: 90,
+                onChanged: (v) => setState(() => _angle = v),
+                format: (v) => '${v.round()}°',
+              ),
+            ],
+          ),
+          OptionGroup(
+            title: 'Disposição',
+            children: [
+              Segmented<WatermarkLayout>(
+                label: 'Layout',
+                value: _layout,
+                onChanged: (v) => setState(() => _layout = v),
+                options: const [
+                  SegmentOption(WatermarkLayout.center, 'Centralizada'),
+                  SegmentOption(WatermarkLayout.mosaic, 'Mosaico'),
+                ],
+              ),
+              Segmented<bool>(
+                label: 'Páginas',
+                value: _scope.all,
+                onChanged: (v) => setState(() => _scope.all = v),
+                options: const [SegmentOption(true, 'Todas'), SegmentOption(false, 'Intervalo')],
+              ),
+              if (!_scope.all)
+                TextFieldBox(
+                  label: 'Páginas',
+                  controller: _scope.ctrl,
+                  hint: 'Ex.: 1-3, 5',
+                  error: rangeError,
+                  onChanged: (_) => setState(() {}),
+                ),
+            ],
+          ),
         ],
         onAction: () => widget.runner.run((ctx) async {
           final out = await addWatermark(
@@ -387,8 +447,9 @@ class _WatermarkEditorState extends State<_WatermarkEditor> {
               pages: pages,
             ),
           );
-          return RunResult([OutputFile('${baseName(widget.input.name)}_marca-dagua.pdf', out)],
-              summary: "Marca d'água aplicada em ${plural(count, 'página', 'páginas')}.");
+          return RunResult([
+            OutputFile('${baseName(widget.input.name)}_marca-dagua.pdf', out),
+          ], summary: "Marca d'água aplicada em ${plural(count, 'página', 'páginas')}.");
         }),
       ),
     );
@@ -399,15 +460,48 @@ class _WatermarkEditorState extends State<_WatermarkEditor> {
 // Metadados
 // ---------------------------------------------------------------------------
 
-class MetadataTool extends StatelessWidget {
+enum _MetaMode { pdf, image }
+
+/// Metadados de PDF (editar) ou de imagens (ver e remover).
+class MetadataTool extends StatefulWidget {
   const MetadataTool(this.tool, {super.key});
   final ToolDefinition tool;
 
   @override
-  Widget build(BuildContext context) => SinglePdfTool(
-        tool: tool,
-        editor: (input, runner) => _MetadataEditor(tool: tool, input: input, runner: runner),
-      );
+  State<MetadataTool> createState() => _MetadataToolState();
+}
+
+class _MetadataToolState extends State<MetadataTool> {
+  var _mode = _MetaMode.pdf;
+
+  @override
+  Widget build(BuildContext context) {
+    final picker = Align(
+      alignment: Alignment.centerLeft,
+      child: SegmentedButton<_MetaMode>(
+        showSelectedIcon: false,
+        segments: const [
+          ButtonSegment(value: _MetaMode.pdf, label: Text('PDF'), icon: Icon(Icons.picture_as_pdf_outlined)),
+          ButtonSegment(value: _MetaMode.image, label: Text('Fotos e imagens'), icon: Icon(Icons.image_outlined)),
+        ],
+        selected: {_mode},
+        onSelectionChanged: (s) => setState(() => _mode = s.first),
+      ),
+    );
+    if (_mode == _MetaMode.image) return ImageMetadataTool(key: const ValueKey('img'), header: picker);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        picker,
+        const SizedBox(height: 16),
+        SinglePdfTool(
+          key: const ValueKey('pdf'),
+          tool: widget.tool,
+          editor: (input, runner) => _MetadataEditor(tool: widget.tool, input: input, runner: runner),
+        ),
+      ],
+    );
+  }
 }
 
 class _MetadataEditor extends StatefulWidget {
@@ -436,17 +530,20 @@ class _MetadataEditorState extends State<_MetadataEditor> {
   @override
   void initState() {
     super.initState();
-    readMetadata(widget.input.bytes).then((m) {
-      if (!mounted) return;
-      _ctrls['title']!.text = m.title;
-      _ctrls['author']!.text = m.author;
-      _ctrls['subject']!.text = m.subject;
-      _ctrls['keywords']!.text = m.keywords;
-      _ctrls['creator']!.text = m.creator;
-      setState(() => _meta = m);
-    }, onError: (_) {
-      if (mounted) setState(() => _loadError = 'Não foi possível ler os metadados deste PDF.');
-    });
+    readMetadata(widget.input.bytes).then(
+      (m) {
+        if (!mounted) return;
+        _ctrls['title']!.text = m.title;
+        _ctrls['author']!.text = m.author;
+        _ctrls['subject']!.text = m.subject;
+        _ctrls['keywords']!.text = m.keywords;
+        _ctrls['creator']!.text = m.creator;
+        setState(() => _meta = m);
+      },
+      onError: (_) {
+        if (mounted) setState(() => _loadError = 'Não foi possível ler os metadados deste PDF.');
+      },
+    );
   }
 
   @override

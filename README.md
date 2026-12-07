@@ -49,6 +49,8 @@ abertura animada e fundo "sala de cinema".
 - **19 ferramentas**, 17 delas rodando direto no aparelho, incluindo **leitor de PDF** e **leitor de QR Code**
   (câmera ou foto/print, com abrir link, copiar texto, Pix e senha de Wi-Fi).
 - **Salvar na galeria** do celular, além de ZIP e arquivos.
+- **Metadados de fotos:** mostra o que a imagem revela (localização GPS, aparelho, data, autor) e gera cópias
+  limpas de JPG, PNG, WebP e GIF sem recomprimir, ou seja, sem perder qualidade.
 - Layout que se adapta de verdade: barra inferior e pôster inteiro no celular, banner cinematográfico no PC.
 
 Detalhes de build e plataformas em [`flutter_app/README.md`](flutter_app/README.md).

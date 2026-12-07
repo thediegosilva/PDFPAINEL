@@ -17,6 +17,8 @@ O site Next.js na raiz do repositório continua independente.
 - **19 ferramentas, 17 rodam no dispositivo** (PDFium via `pdfrx` + `syncfusion_flutter_pdf`),
   incluindo **leitor de PDF** e **leitor de QR Code** (câmera ou foto).
 - **Salvar na galeria** no celular, além de ZIP e arquivos.
+- **Editar metadados** também limpa fotos: remove GPS, aparelho, data, autor, XMP e IPTC de JPG, PNG,
+  WebP e GIF direto nos bytes, sem recomprimir (fotos com rotação EXIF são giradas antes).
 - **Comprimir** e **Office para PDF** chamam a API do servidor PDFPAINEL
   (`/api/health`, Ghostscript e LibreOffice). Sem servidor configurado, aparecem como “Indisponível”.
 
@@ -25,7 +27,7 @@ O site Next.js na raiz do repositório continua independente.
 ```bash
 flutter pub get
 flutter run -d linux          # ou chrome, windows, macos, android, ios
-flutter test                  # 56 testes (núcleo, PDF, QR Code, telas e abertura)
+flutter test                  # 62 testes (núcleo, PDF, QR Code, metadados, telas e abertura)
 ```
 
 Builds de release:

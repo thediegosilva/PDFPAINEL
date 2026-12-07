@@ -266,16 +266,17 @@ const tools = <ToolDefinition>[
   ToolDefinition(
     slug: 'editar-metadados',
     name: 'Editar metadados',
-    summary: 'Altere título, autor, assunto e palavras-chave do PDF.',
+    summary: 'Edite os dados do PDF ou remova os de fotos (GPS, aparelho, data).',
     description:
-        'Visualize e edite as propriedades do documento: título, autor, assunto, palavras-chave e aplicativo criador.',
+        'No PDF, edite título, autor, assunto, palavras-chave e aplicativo criador. Nas fotos e imagens, veja o que '
+        'elas revelam (localização GPS, aparelho, data, autor) e baixe cópias limpas, sem perder qualidade.',
     category: CategoryId.editar,
     icon: 'tags',
     mode: ProcessingMode.local,
     actionLabel: 'Salvar metadados',
     accept: AcceptKind.pdf,
     multiple: false,
-    keywords: ['metadata', 'propriedades', 'título', 'autor'],
+    keywords: ['metadata', 'propriedades', 'título', 'autor', 'exif', 'gps', 'localização', 'foto', 'imagem', 'privacidade'],
   ),
   ToolDefinition(
     slug: 'assinar-pdf',

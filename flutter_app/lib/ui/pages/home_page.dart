@@ -13,12 +13,12 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/poster.dart';
 
-const _featured = ['jpg-para-pdf', 'juntar-pdf', 'ler-qr-code', 'pdf-para-jpg', 'assinar-pdf', 'comprimir-pdf'];
+const _featured = ['ler-qr-code', 'juntar-pdf', 'jpg-para-pdf', 'pdf-para-jpg', 'assinar-pdf', 'comprimir-pdf'];
 const _popular = [
   'pdf-para-jpg',
-  'jpg-para-pdf',
-  'ler-pdf',
   'ler-qr-code',
+  'ler-pdf',
+  'jpg-para-pdf',
   'juntar-pdf',
   'assinar-pdf',
   'comprimir-pdf',
