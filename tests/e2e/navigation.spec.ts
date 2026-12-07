@@ -107,7 +107,8 @@ test.describe("navegação e páginas", () => {
     await page.goto("/");
     const footer = page.locator("footer");
     await expect(footer).toContainText("© 2026 Diego Silva");
-    await expect(footer).toContainText("licença MIT");
+    await expect(footer).toContainText("Todos os direitos reservados");
+    await expect(footer.getByRole("link", { name: /conheça meu portfólio/ })).toHaveAttribute("href", "https://thediegosilva.github.io");
     const contacts = footer.getByRole("list", { name: "Contatos de Diego Silva" });
     await expect(contacts.getByRole("link", { name: "GitHub de Diego Silva" })).toHaveAttribute("href", "https://github.com/thediegosilva");
     await expect(contacts.getByRole("link", { name: "LinkedIn de Diego Silva" })).toHaveAttribute("href", "https://www.linkedin.com/in/thediegosilva");

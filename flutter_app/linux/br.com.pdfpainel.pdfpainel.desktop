@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PDFPAINEL
+Comment=Ferramentas de PDF rápidas e privadas
+Exec=pdfpainel
+Icon=br.com.pdfpainel.pdfpainel
+Terminal=false
+Categories=Office;Utility;
+StartupWMClass=br.com.pdfpainel.pdfpainel

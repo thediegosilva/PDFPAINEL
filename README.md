@@ -4,7 +4,7 @@
 
 # PDFPAINEL
 
-**Ferramentas de PDF gratuitas, de código aberto e com privacidade por padrão.**
+**Ferramentas de PDF gratuitas e com privacidade por padrão — no navegador e em app para celular e computador.**
 
 Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de até **950 MB**.
 
@@ -15,7 +15,8 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-2EA043?style=for-the-badge)](LICENSE)
+[![Flutter](https://img.shields.io/badge/Flutter-app_multiplataforma-02569B?style=for-the-badge&logo=flutter&logoColor=white)](flutter_app/)
+[![Todos os direitos reservados](https://img.shields.io/badge/%C2%A9_Diego_Silva-Todos_os_direitos_reservados-B91C1C?style=for-the-badge)](LICENSE)
 
 [![Testes](https://img.shields.io/badge/testes-42_unit%C3%A1rios_%2B_53_E2E-0c7a64?style=flat-square)](#-testes)
 [![Ferramentas](https://img.shields.io/badge/ferramentas-17-0c7a64?style=flat-square)](#-ferramentas)
@@ -29,6 +30,31 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 
 ---
 
+## 📱 App Flutter (Android, iPhone, Windows, Mac, Linux e web)
+
+Além do site, o PDFPAINEL tem um **app multiplataforma em Flutter** na pasta [`flutter_app/`](flutter_app/), com
+interface no estilo streaming: pôsteres de cinema para cada ferramenta, destaque rotativo,
+abertura animada e fundo "sala de cinema".
+
+<div align="center">
+<img src="docs/screenshots/app/abertura-pc.jpg" alt="Abertura animada do app" width="49%" />
+<img src="docs/screenshots/app/home-pc.jpg" alt="Início do app no computador" width="49%" />
+<br/><br/>
+<img src="docs/screenshots/app/home-celular.jpg" alt="Início do app no celular" width="24%" />
+<img src="docs/screenshots/app/busca-celular.jpg" alt="Busca no celular" width="24%" />
+<img src="docs/screenshots/app/ferramenta-celular.jpg" alt="Leitor de QR Code no celular" width="24%" />
+<img src="docs/screenshots/app/mais-celular.jpg" alt="Menu Mais no celular" width="24%" />
+</div>
+
+- **19 ferramentas**, 17 delas rodando direto no aparelho, incluindo **leitor de PDF** e **leitor de QR Code**
+  (câmera ou foto/print, com abrir link, copiar texto, Pix e senha de Wi-Fi).
+- **Salvar na galeria** do celular, além de ZIP e arquivos.
+- Layout que se adapta de verdade: barra inferior e pôster inteiro no celular, banner cinematográfico no PC.
+
+Detalhes de build e plataformas em [`flutter_app/README.md`](flutter_app/README.md).
+
+---
+
 ## 💡 Por que este projeto existe
 
 O PDFPAINEL nasceu de uma necessidade real. Uma **igreja** lida diariamente com um volume muito alto de
@@ -39,14 +65,14 @@ As alternativas disponíveis eram, em sua maioria, **serviços pagos** ou planos
 os arquivos da igreja costumam ser **enormes** (documentos escaneados em alta resolução) e esbarravam sempre nos
 limites de tamanho desses serviços.
 
-Por isso criei o PDFPAINEL: uma **alternativa de código aberto**, gratuita, sem cadastro e sem anúncios.
+Por isso criei o PDFPAINEL: uma **alternativa gratuita**, sem cadastro e sem anúncios.
 
 - ✅ **Limite de 950 MB por arquivo**, pensado para documentos escaneados gigantes;
 - ✅ **Os arquivos não saem do computador** na maioria das ferramentas — tudo é processado no próprio navegador;
 - ✅ **Rápido**: sem filas nem espera por upload nas ferramentas locais;
 - ✅ **Sem marca d'água** e sem limite de uso diário.
 
-O código é aberto para que qualquer igreja, ONG, escola ou pessoa possa usar, hospedar e melhorar o projeto.
+O código fica público como portfólio, para mostrar como o projeto foi construído.
 
 ---
 
@@ -345,8 +371,10 @@ rode `npm run check` e `npm run test:e2e`.
 
 ## 📄 Licença
 
-Distribuído sob a licença **MIT** — veja o arquivo [`LICENSE`](LICENSE). Você pode usar, copiar, modificar e
-redistribuir livremente, desde que mantenha o aviso de copyright.
+**© 2026 Diego Silva. Todos os direitos reservados.** O código está público apenas para consulta e como
+portfólio; copiar, modificar, redistribuir ou hospedar o projeto exige autorização por escrito do autor.
+Veja o arquivo [`LICENSE`](LICENSE). Conheça outros trabalhos no meu
+**[portfólio — thediegosilva.github.io](https://thediegosilva.github.io)**.
 
 <div align="center">
 <br/>

@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "public/pdfjs/**",
     "test-results/**",
     "playwright-report/**",
+    // App Flutter (Dart; o build web gera JS minificado).
+    "flutter_app/**",
   ]),
 ]);
 

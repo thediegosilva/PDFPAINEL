@@ -7,7 +7,7 @@ import { CopyButton } from "./copy-button";
 
 export const metadata: Metadata = {
   title: "Apoie o projeto",
-  description: "O PDFPAINEL é gratuito e de código aberto. Contribua com qualquer valor via Pix.",
+  description: "O PDFPAINEL é gratuito e sem anúncios. Contribua com qualquer valor via Pix.",
 };
 
 export default async function SupportPage() {
@@ -23,7 +23,7 @@ export default async function SupportPage() {
           </span>
           <h1 className="mt-5 text-4xl font-semibold tracking-tight">Apoie o PDFPAINEL</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            O PDFPAINEL é gratuito, sem anúncios, sem cadastro e de código aberto. Ele é mantido por{" "}
+            O PDFPAINEL é gratuito, sem anúncios e sem cadastro. Ele é mantido por{" "}
             <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
               {AUTHOR.name}
             </a>

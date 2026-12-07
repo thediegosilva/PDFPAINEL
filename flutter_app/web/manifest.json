@@ -1,0 +1,35 @@
+{
+    "name": "PDFPAINEL",
+    "short_name": "PDFPAINEL",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#03050a",
+    "theme_color": "#03050a",
+    "description": "Ferramentas de PDF rápidas e privadas: o processamento acontece no seu dispositivo.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

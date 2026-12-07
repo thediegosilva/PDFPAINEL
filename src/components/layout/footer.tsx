@@ -46,12 +46,22 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {COPYRIGHT_YEAR} {AUTHOR.name}. Projeto de código aberto sob a licença MIT.
+            © {COPYRIGHT_YEAR} {AUTHOR.name}. Todos os direitos reservados.
           </p>
           <p>
             Desenvolvido por{" "}
-            <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer" className="font-signature text-xl font-bold text-text hover:text-brand">
+            <a
+              href={AUTHOR.portfolio}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Conheça meu portfólio"
+              className="font-signature text-xl font-bold text-text hover:text-brand"
+            >
               {AUTHOR.name}
+            </a>{" "}
+            ·{" "}
+            <a href={AUTHOR.portfolio} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
+              conheça meu portfólio ↗
             </a>
           </p>
         </div>
