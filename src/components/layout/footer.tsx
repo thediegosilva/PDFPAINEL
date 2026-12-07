@@ -33,7 +33,7 @@ export function Footer() {
               </div>
             ))}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-subtle">FIN-Painel</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-subtle">PDFPAINEL</p>
               <ul className="mt-3 space-y-2">
                 <li><Link href="/como-funciona" className="text-sm text-muted hover:text-text">Como funciona</Link></li>
                 <li><Link href="/privacidade" className="text-sm text-muted hover:text-text">Privacidade</Link></li>

@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 /** Manifest do app instalável (Android, Chrome/Edge desktop). Ícones em public/icons. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FIN-Painel — Ferramentas de PDF",
-    short_name: "FIN-Painel",
+    name: "PDFPAINEL — Ferramentas de PDF",
+    short_name: "PDFPAINEL",
     description: "Junte, divida, comprima, converta, assine e proteja PDFs. Rápido e privado.",
     start_url: "/",
     scope: "/",

@@ -4,7 +4,7 @@ import { ProsePage } from "@/components/content/prose";
 
 export const metadata: Metadata = {
   title: "Política de privacidade",
-  description: "Como o FIN-Painel trata seus arquivos e dados.",
+  description: "Como o PDFPAINEL trata seus arquivos e dados.",
 };
 
 export default function Privacy() {
@@ -29,7 +29,7 @@ export default function Privacy() {
       <section>
         <h2>Dados coletados</h2>
         <p>
-          O FIN-Painel não exige cadastro, não usa cookies de rastreamento e não inclui ferramentas de análise de
+          O PDFPAINEL não exige cadastro, não usa cookies de rastreamento e não inclui ferramentas de análise de
           terceiros. A preferência de tema (claro/escuro) é salva apenas no armazenamento local do seu navegador.
         </p>
         <p>

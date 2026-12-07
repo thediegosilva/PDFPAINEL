@@ -59,7 +59,7 @@ export default async function ToolPage({ params }: PageProps<"/[slug]">) {
             ) : (
               <>
                 <Server className="size-3.5" aria-hidden />
-                Processado no servidor do FIN-Painel e apagado logo após a conclusão.
+                Processado no servidor do PDFPAINEL e apagado logo após a conclusão.
               </>
             )}
           </p>

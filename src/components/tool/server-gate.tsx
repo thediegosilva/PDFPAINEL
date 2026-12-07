@@ -25,7 +25,7 @@ export function ServerGate({ tool, children }: { tool: ToolDefinition; children:
   if (health.state === "error") {
     return (
       <Alert tone="danger" title="Não foi possível contatar o servidor" action={<Button variant="outline" size="sm" onClick={health.retry}>Tentar novamente</Button>}>
-        Esta ferramenta precisa do servidor do FIN-Painel. Verifique sua conexão.
+        Esta ferramenta precisa do servidor do PDFPAINEL. Verifique sua conexão.
       </Alert>
     );
   }
@@ -37,7 +37,7 @@ export function ServerGate({ tool, children }: { tool: ToolDefinition; children:
         </span>
         <h2 className="mt-4 text-xl font-semibold">Ferramenta indisponível neste servidor</h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
-          {tool.name} depende do {SOFTWARE[tool.capability]}, que não está instalado nesta instalação do FIN-Painel. O
+          {tool.name} depende do {SOFTWARE[tool.capability]}, que não está instalado nesta instalação do PDFPAINEL. O
           administrador pode habilitá-la instalando o software (veja a documentação de deploy).
         </p>
         <div className="mt-6 flex justify-center gap-2">

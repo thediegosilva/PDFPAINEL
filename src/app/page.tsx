@@ -26,7 +26,7 @@ const STEPS = [
 const FAQ = [
   {
     q: "Meus arquivos são enviados para algum servidor?",
-    a: `Em ${localCount} das ${TOOLS.length} ferramentas, não: o processamento acontece inteiramente no seu navegador. As ferramentas marcadas como “No servidor” (comprimir, proteger, desbloquear e converter documentos Office) enviam o arquivo ao servidor do FIN-Painel, que o processa em uma pasta temporária e o apaga imediatamente após responder.`,
+    a: `Em ${localCount} das ${TOOLS.length} ferramentas, não: o processamento acontece inteiramente no seu navegador. As ferramentas marcadas como “No servidor” (comprimir, proteger, desbloquear e converter documentos Office) enviam o arquivo ao servidor do PDFPAINEL, que o processa em uma pasta temporária e o apaga imediatamente após responder.`,
   },
   {
     q: "Preciso criar uma conta?",
@@ -37,7 +37,7 @@ const FAQ = [
     a: "Nas ferramentas locais, o limite é a memória do seu dispositivo (aceitamos arquivos de até 950 MB; acima de 300 MB o processamento fica mais lento e exige bastante memória, então prefira um computador). Nas ferramentas de servidor, o limite é configurado pelo administrador e exibido na própria ferramenta.",
   },
   {
-    q: "A assinatura do FIN-Painel tem validade jurídica?",
+    q: "A assinatura do PDFPAINEL tem validade jurídica?",
     a: "A ferramenta Assinar PDF insere uma imagem da sua assinatura (desenhada ou digitada). Ela não é uma assinatura digital com certificado ICP-Brasil. Para documentos que exigem certificação, use um serviço de assinatura digital certificada.",
   },
   {
@@ -241,7 +241,7 @@ export default function Home() {
               Privacidade não é <span className="fx-text-gradient">um recurso extra.</span>
             </h2>
             <p className="mt-5 leading-relaxed text-muted">
-              Sempre que tecnicamente possível, o FIN-Painel processa seus documentos no próprio navegador, usando
+              Sempre que tecnicamente possível, o PDFPAINEL processa seus documentos no próprio navegador, usando
               bibliotecas de código aberto. Nesses casos o arquivo nunca trafega pela rede. Cada ferramenta informa
               claramente onde o processamento acontece.
             </p>

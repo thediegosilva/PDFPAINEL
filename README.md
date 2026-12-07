@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/icons/icon-192.png" alt="Logo do FIN-Painel" width="96" height="96" />
+<img src="public/icons/icon-192.png" alt="Logo do PDFPAINEL" width="96" height="96" />
 
-# FIN-Painel
+# PDFPAINEL
 
 **Ferramentas de PDF gratuitas, de código aberto e com privacidade por padrão.**
 
@@ -10,7 +10,7 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 
 ### 🌐 Acesse o site: [pdfparajpg.netlify.app](https://pdfparajpg.netlify.app)
 
-[![Abrir o FIN-Painel](https://img.shields.io/badge/Abrir_o_site-pdfparajpg.netlify.app-0c7a64?style=for-the-badge&logo=netlify&logoColor=white)](https://pdfparajpg.netlify.app)
+[![Abrir o PDFPAINEL](https://img.shields.io/badge/Abrir_o_site-pdfparajpg.netlify.app-0c7a64?style=for-the-badge&logo=netlify&logoColor=white)](https://pdfparajpg.netlify.app)
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -23,7 +23,7 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 
 <br/>
 
-<a href="https://pdfparajpg.netlify.app"><img src="docs/screenshots/home-escuro.png" alt="Página inicial do FIN-Painel (tema escuro, padrão)" width="100%" /></a>
+<a href="https://pdfparajpg.netlify.app"><img src="docs/screenshots/home-escuro.png" alt="Página inicial do PDFPAINEL (tema escuro, padrão)" width="100%" /></a>
 
 </div>
 
@@ -31,7 +31,7 @@ Junte, divida, comprima, converta, assine e proteja documentos, com arquivos de 
 
 ## 💡 Por que este projeto existe
 
-O FIN-Painel nasceu de uma necessidade real. Uma **igreja** lida diariamente com um volume muito alto de
+O PDFPAINEL nasceu de uma necessidade real. Uma **igreja** lida diariamente com um volume muito alto de
 documentos — atas, relatórios, certidões, comunicados, fotos de eventos e materiais digitalizados — e precisava
 juntar, separar, converter e assinar PDFs o tempo todo, **com rapidez**.
 
@@ -39,7 +39,7 @@ As alternativas disponíveis eram, em sua maioria, **serviços pagos** ou planos
 os arquivos da igreja costumam ser **enormes** (documentos escaneados em alta resolução) e esbarravam sempre nos
 limites de tamanho desses serviços.
 
-Por isso criei o FIN-Painel: uma **alternativa de código aberto**, gratuita, sem cadastro e sem anúncios.
+Por isso criei o PDFPAINEL: uma **alternativa de código aberto**, gratuita, sem cadastro e sem anúncios.
 
 - ✅ **Limite de 950 MB por arquivo**, pensado para documentos escaneados gigantes;
 - ✅ **Os arquivos não saem do computador** na maioria das ferramentas — tudo é processado no próprio navegador;
@@ -114,7 +114,7 @@ O código é aberto para que qualquer igreja, ONG, escola ou pessoa possa usar, 
 ## ✨ Visual e interações
 
 A interface segue a mesma linguagem visual do meu [portfólio](https://thediegosilva.github.io), adaptada às cores
-do FIN-Painel e funcionando nos temas **escuro** e **claro**:
+do PDFPAINEL e funcionando nos temas **escuro** e **claro**:
 
 - **Fundo ambiente:** aurora animada, grade em perspectiva, granulado e partículas conectadas em `<canvas>`
   (desligadas em telas de toque e pausadas com a aba oculta), além de um brilho que segue o cursor.
@@ -146,8 +146,8 @@ do FIN-Painel e funcionando nos temas **escuro** e **claro**:
 (`gs`) e, opcionalmente, [LibreOffice](https://www.libreoffice.org) (`soffice`).
 
 ```bash
-git clone https://github.com/thediegosilva/fin-painel.git
-cd fin-painel
+git clone https://github.com/thediegosilva/PDFPAINEL.git
+cd PDFPAINEL
 npm install
 npm run dev        # abre em http://localhost:3000
 ```
@@ -212,13 +212,13 @@ Ghostscript nem LibreOffice, então **Comprimir, Proteger, Desbloquear e Office�
 A imagem já inclui o Ghostscript. Funciona em qualquer VPS ou em plataformas como Render, Railway e Fly.io.
 
 ```bash
-docker build -t fin-painel .
-docker build -t fin-painel --build-arg WITH_LIBREOFFICE=true .   # com Office → PDF (imagem maior)
+docker build -t pdfpainel .
+docker build -t pdfpainel --build-arg WITH_LIBREOFFICE=true .   # com Office → PDF (imagem maior)
 
 docker run -d -p 3000:3000 \
   -e NEXT_PUBLIC_SITE_URL=https://pdf.seudominio.com.br \
   -e TRUST_PROXY=true \
-  --name fin-painel fin-painel
+  --name pdfpainel pdfpainel
 ```
 
 A imagem roda como usuário sem privilégios e tem verificação de saúde em `/api/health`.
@@ -323,7 +323,7 @@ qrcode · Ghostscript · LibreOffice · Vitest · Playwright
 
 ## 💚 Apoie o projeto
 
-O FIN-Painel é e continuará sendo gratuito. Se ele te ajudou, contribua com **qualquer valor via Pix** pela
+O PDFPAINEL é e continuará sendo gratuito. Se ele te ajudou, contribua com **qualquer valor via Pix** pela
 página **Apoiar** do site — há um QR Code e o código "Copia e Cola".
 
 Contribuições de código também são muito bem-vindas: abra uma *issue* ou envie um *pull request*. Antes de enviar,
@@ -337,7 +337,7 @@ rode `npm run check` e `npm run test:e2e`.
 
 <a href="https://github.com/thediegosilva"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
 <a href="https://www.linkedin.com/in/thediegosilva"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-<a href="https://www.instagram.com/thediegosilva"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
+<a href="https://www.instagram.com/heydiegosilva"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
 <a href="mailto:thediegosilva@engineer.com"><img alt="E-mail" src="https://img.shields.io/badge/E--mail-1F6FEB?style=for-the-badge&logo=maildotru&logoColor=white" /></a>
 <a href="https://thediegosilva.github.io"><img alt="Portfólio" src="https://img.shields.io/badge/Portf%C3%B3lio-0c7a64?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 

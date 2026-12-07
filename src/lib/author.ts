@@ -5,7 +5,7 @@ export const AUTHOR = {
   location: "Rio de Janeiro, Brasil",
   github: "https://github.com/thediegosilva",
   linkedin: "https://www.linkedin.com/in/thediegosilva",
-  instagram: "https://www.instagram.com/thediegosilva",
+  instagram: "https://www.instagram.com/heydiegosilva",
   email: "thediegosilva@engineer.com",
   portfolio: "https://thediegosilva.github.io",
 } as const;

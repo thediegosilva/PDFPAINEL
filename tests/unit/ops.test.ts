@@ -163,7 +163,7 @@ describe("editar", () => {
       creator: "Teste",
     });
     const meta = await readMetadata(out);
-    expect(meta).toMatchObject({ title: "Relatório Anual", author: "Equipe Financeira", pageCount: 2, producer: "FIN-Painel" });
+    expect(meta).toMatchObject({ title: "Relatório Anual", author: "Equipe Financeira", pageCount: 2, producer: "PDFPAINEL" });
     expect(meta.keywords).toContain("finanças");
   });
 });

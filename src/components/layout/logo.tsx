@@ -9,10 +9,10 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-2.5 rounded-lg", className)} aria-label="FIN-Painel — página inicial">
+    <Link href="/" className={cn("group inline-flex items-center gap-2.5 rounded-lg", className)} aria-label="PDFPAINEL — página inicial">
       <LogoMark />
       <span className="text-[17px] font-semibold tracking-tight text-text">
-        FIN<span className="text-brand">-</span>Painel
+        PDF<span className="text-brand">PAINEL</span>
       </span>
     </Link>
   );

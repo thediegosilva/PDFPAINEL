@@ -5,7 +5,7 @@ import { TOOLS } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: "Como funciona",
-  description: "Entenda onde e como o FIN-Painel processa seus documentos.",
+  description: "Entenda onde e como o PDFPAINEL processa seus documentos.",
 };
 
 export default function HowItWorks() {
@@ -32,7 +32,7 @@ export default function HowItWorks() {
         <h2>Processamento no servidor</h2>
         <p>
           Algumas operações exigem softwares especializados que não rodam no navegador. Nesses casos, o arquivo é enviado
-          ao servidor do FIN-Painel, gravado em uma pasta temporária exclusiva, processado e apagado assim que a resposta
+          ao servidor do PDFPAINEL, gravado em uma pasta temporária exclusiva, processado e apagado assim que a resposta
           é enviada — com ou sem erro:
         </p>
         <ul>

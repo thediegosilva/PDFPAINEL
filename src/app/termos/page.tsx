@@ -3,7 +3,7 @@ import { ProsePage } from "@/components/content/prose";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
-  description: "Condições de uso do FIN-Painel.",
+  description: "Condições de uso do PDFPAINEL.",
 };
 
 export default function Terms() {
@@ -12,7 +12,7 @@ export default function Terms() {
       <section>
         <h2>Uso permitido</h2>
         <p>
-          Você pode usar o FIN-Painel para processar documentos que lhe pertencem ou que você tem autorização para
+          Você pode usar o PDFPAINEL para processar documentos que lhe pertencem ou que você tem autorização para
           manipular. É proibido usar a ferramenta Desbloquear PDF para contornar proteções de documentos aos quais você
           não tem direito de acesso.
         </p>

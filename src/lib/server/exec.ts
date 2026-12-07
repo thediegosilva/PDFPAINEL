@@ -55,7 +55,7 @@ export function run(
 
 /** Cria um diretório temporário exclusivo e garante sua remoção ao final. */
 export async function withTempDir<T>(fn: (dir: string) => Promise<T>): Promise<T> {
-  const dir = await mkdtemp(join(tmpdir(), "finpainel-"));
+  const dir = await mkdtemp(join(tmpdir(), "pdfpainel-"));
   try {
     return await fn(dir);
   } finally {

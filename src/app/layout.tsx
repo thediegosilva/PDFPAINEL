@@ -15,16 +15,16 @@ const caveat = Caveat({ variable: "--font-signature-family", subsets: ["latin"],
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "FIN-Painel — Ferramentas de PDF online, rápidas e privadas",
-    template: "%s · FIN-Painel",
+    default: "PDFPAINEL — Ferramentas de PDF online, rápidas e privadas",
+    template: "%s · PDFPAINEL",
   },
   description:
     "Junte, divida, comprima, converta, assine e proteja PDFs. A maioria das ferramentas roda no seu navegador: seus arquivos não saem do seu dispositivo.",
-  applicationName: "FIN-Painel",
+  applicationName: "PDFPAINEL",
   authors: [{ name: "Diego Silva", url: "https://github.com/thediegosilva" }],
   creator: "Diego Silva",
-  openGraph: { type: "website", locale: "pt_BR", siteName: "FIN-Painel" },
-  appleWebApp: { capable: true, title: "FIN-Painel", statusBarStyle: "default" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: "PDFPAINEL" },
+  appleWebApp: { capable: true, title: "PDFPAINEL", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

@@ -8,7 +8,7 @@ test.describe("navegação e páginas", () => {
   test("home lista todas as ferramentas, filtra e busca @mobile", async ({ page }) => {
     const errs = trackErrors(page);
     await page.goto("/");
-    await expect(page).toHaveTitle(/FIN-Painel/);
+    await expect(page).toHaveTitle(/PDFPAINEL/);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const grid = page.locator("#ferramentas ul").first();
     await expect(grid.locator("> li")).toHaveCount(TOOLS.length);
@@ -111,7 +111,7 @@ test.describe("navegação e páginas", () => {
     const contacts = footer.getByRole("list", { name: "Contatos de Diego Silva" });
     await expect(contacts.getByRole("link", { name: "GitHub de Diego Silva" })).toHaveAttribute("href", "https://github.com/thediegosilva");
     await expect(contacts.getByRole("link", { name: "LinkedIn de Diego Silva" })).toHaveAttribute("href", "https://www.linkedin.com/in/thediegosilva");
-    await expect(contacts.getByRole("link", { name: "Instagram de Diego Silva" })).toHaveAttribute("href", "https://www.instagram.com/thediegosilva");
+    await expect(contacts.getByRole("link", { name: "Instagram de Diego Silva" })).toHaveAttribute("href", "https://www.instagram.com/heydiegosilva");
     await expect(contacts.getByRole("link", { name: /X \(Twitter\)/ })).toHaveCount(0);
     await expect(contacts.getByRole("link", { name: "E-mail de Diego Silva" })).toHaveAttribute("href", "mailto:thediegosilva@engineer.com");
     for (const a of await contacts.locator("a[target=_blank]").all()) {

@@ -9,7 +9,7 @@ import { formatPageNumber, type NumberFormat } from "./page-number-format";
 export { groupsEvery } from "./ranges";
 export { formatPageNumber, type NumberFormat } from "./page-number-format";
 
-export const PRODUCER = "FIN-Painel";
+export const PRODUCER = "PDFPAINEL";
 
 // ---------------------------------------------------------------------------
 // Utilidades de carga / validação

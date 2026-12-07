@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ==========================================================================
-   FIN-Painel — Design tokens
+   PDFPAINEL — Design tokens
    ========================================================================== */
 :root {
   color-scheme: light;
@@ -196,7 +196,7 @@ input[type="radio"] {
 }
 
 /* ==========================================================================
-   Efeitos reativos (mesma linguagem do portfólio, nas cores do FIN-Painel)
+   Efeitos reativos (mesma linguagem do portfólio, nas cores do PDFPAINEL)
    ========================================================================== */
 :root {
   --cx: 50vw;

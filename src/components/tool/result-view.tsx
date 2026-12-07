@@ -135,7 +135,7 @@ export function ResultView({
 
       <p className="mt-6 text-center text-sm text-muted">
         <Heart className="mr-1 inline size-4 align-[-3px] text-[var(--cat-seguranca)]" aria-hidden />
-        O FIN-Painel te ajudou?{" "}
+        O PDFPAINEL te ajudou?{" "}
         <Link href="/apoiar" className="font-medium text-brand hover:underline">
           Apoie o projeto com qualquer valor
         </Link>

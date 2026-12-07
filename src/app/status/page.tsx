@@ -3,7 +3,7 @@ import { StatusPanel } from "./status-panel";
 
 export const metadata: Metadata = {
   title: "Status do serviço",
-  description: "Disponibilidade das ferramentas do FIN-Painel neste servidor.",
+  description: "Disponibilidade das ferramentas do PDFPAINEL neste servidor.",
 };
 
 export default function StatusPage() {

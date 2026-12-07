@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 # -----------------------------------------------------------------------------
-# FIN-Painel — imagem de produção (Next.js standalone + Ghostscript)
-#   docker build -t fin-painel .
-#   docker build -t fin-painel --build-arg WITH_LIBREOFFICE=true .   # + Office→PDF
-#   docker run -p 3000:3000 -e NEXT_PUBLIC_SITE_URL=https://seu-dominio fin-painel
+# PDFPAINEL — imagem de produção (Next.js standalone + Ghostscript)
+#   docker build -t pdfpainel .
+#   docker build -t pdfpainel --build-arg WITH_LIBREOFFICE=true .   # + Office→PDF
+#   docker run -p 3000:3000 -e NEXT_PUBLIC_SITE_URL=https://seu-dominio pdfpainel
 # -----------------------------------------------------------------------------
 
 FROM node:22-bookworm-slim AS deps

@@ -7,7 +7,7 @@ import { CopyButton } from "./copy-button";
 
 export const metadata: Metadata = {
   title: "Apoie o projeto",
-  description: "O FIN-Painel é gratuito e de código aberto. Contribua com qualquer valor via Pix.",
+  description: "O PDFPAINEL é gratuito e de código aberto. Contribua com qualquer valor via Pix.",
 };
 
 export default async function SupportPage() {
@@ -21,9 +21,9 @@ export default async function SupportPage() {
           <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-[var(--cat-seguranca-soft)] text-[var(--cat-seguranca)]">
             <Heart className="size-6" aria-hidden />
           </span>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight">Apoie o FIN-Painel</h1>
+          <h1 className="mt-5 text-4xl font-semibold tracking-tight">Apoie o PDFPAINEL</h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            O FIN-Painel é gratuito, sem anúncios, sem cadastro e de código aberto. Ele é mantido por{" "}
+            O PDFPAINEL é gratuito, sem anúncios, sem cadastro e de código aberto. Ele é mantido por{" "}
             <a href={AUTHOR.github} target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
               {AUTHOR.name}
             </a>
@@ -63,7 +63,7 @@ export default async function SupportPage() {
             </li>
           </ol>
           <p className="mt-6 text-sm text-muted">
-            Usar o FIN-Painel continua sendo gratuito, com ou sem contribuição. Obrigado! 💚
+            Usar o PDFPAINEL continua sendo gratuito, com ou sem contribuição. Obrigado! 💚
           </p>
         </div>
 
@@ -72,7 +72,7 @@ export default async function SupportPage() {
           <div
             className="mx-auto mt-4 w-full max-w-[280px] rounded-2xl bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
             role="img"
-            aria-label="QR Code Pix para contribuição ao FIN-Painel"
+            aria-label="QR Code Pix para contribuição ao PDFPAINEL"
             dangerouslySetInnerHTML={{ __html: svg }}
           />
           <dl className="mt-4 space-y-1 text-sm">

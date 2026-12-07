@@ -1,5 +1,5 @@
 /**
- * Registro central das ferramentas do FIN-Painel.
+ * Registro central das ferramentas do PDFPAINEL.
  *
  * Este arquivo é a única fonte de verdade para: navegação, cards da home,
  * páginas de ferramenta, sitemap e testes E2E. Uma ferramenta só deve ser
@@ -10,7 +10,7 @@ export type CategoryId = "organizar" | "otimizar" | "converter" | "editar" | "se
 
 /**
  * - `local`: processamento 100% no navegador (o arquivo não sai do dispositivo).
- * - `servidor`: o arquivo é enviado ao servidor do FIN-Painel, processado e
+ * - `servidor`: o arquivo é enviado ao servidor do PDFPAINEL, processado e
  *   descartado imediatamente; depende de binários instalados no servidor.
  */
 export type ProcessingMode = "local" | "servidor";

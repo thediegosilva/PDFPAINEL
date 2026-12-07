@@ -58,7 +58,7 @@ function Editor({ input, runner, actionLabel }: { input: PdfInput; runner: Runne
             </Field>
           ))}
           <p className="text-xs text-muted">
-            Produtor atual: {meta.producer || "não informado"}. Ao salvar, o produtor passa a ser “FIN-Painel”.
+            Produtor atual: {meta.producer || "não informado"}. Ao salvar, o produtor passa a ser “PDFPAINEL”.
           </p>
         </div>
       }
