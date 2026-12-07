@@ -37,13 +37,16 @@ interface no estilo streaming: pôsteres de cinema para cada ferramenta, destaqu
 abertura animada e fundo "sala de cinema".
 
 <div align="center">
+<img src="docs/screenshots/app/capa.jpg" alt="Capa do PDFPAINEL" width="98%" />
+<br/><br/>
 <img src="docs/screenshots/app/abertura-pc.jpg" alt="Abertura animada do app" width="49%" />
 <img src="docs/screenshots/app/home-pc.jpg" alt="Início do app no computador" width="49%" />
 <br/><br/>
-<img src="docs/screenshots/app/home-celular.jpg" alt="Início do app no celular" width="24%" />
-<img src="docs/screenshots/app/busca-celular.jpg" alt="Busca no celular" width="24%" />
-<img src="docs/screenshots/app/ferramenta-celular.jpg" alt="Leitor de QR Code no celular" width="24%" />
-<img src="docs/screenshots/app/mais-celular.jpg" alt="Menu Mais no celular" width="24%" />
+<img src="docs/screenshots/app/home-celular.jpg" alt="Início do app no celular" width="19%" />
+<img src="docs/screenshots/app/ferramenta-celular.jpg" alt="Leitor de QR Code no celular" width="19%" />
+<img src="docs/screenshots/app/metadados-celular.jpg" alt="Editar metadados no celular" width="19%" />
+<img src="docs/screenshots/app/busca-celular.jpg" alt="Busca no celular" width="19%" />
+<img src="docs/screenshots/app/mais-celular.jpg" alt="Menu Mais no celular" width="19%" />
 </div>
 
 - **19 ferramentas**, 17 delas rodando direto no aparelho, incluindo **leitor de PDF** e **leitor de QR Code**
